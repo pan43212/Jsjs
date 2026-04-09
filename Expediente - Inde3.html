@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Historia</title>
+<style>
+:root{
+  --rosa: #ffd1dc;
+  --azul-pastel: #a7c7e7;
+  --blanco-opaco: rgba(255,255,255,0.72);
+}
+
+*{
+  box-sizing: border-box;
+}
+
+html, body{
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body{
+  background: #000;
+}
+
+/* ESCENAS */
+.escena{
+  position: absolute;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: none;
+}
+
+.activa{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ESCENA 0 */
+#escena0{
+  background: var(--rosa);
+  overflow: hidden;
+}
+
+/* Arco del título */
+.titulo-arco{
+  position: absolute;
+  top: 14%;
+  left: 50%;
+  width: min(92vw, 560px);
+  height: 180px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity .35s ease;
+  filter: drop-shadow(0 2px 2px rgba(255,255,255,.25));
+}
+
+.titulo-arco.oculto{
+  opacity: 0;
+}
+
+.titulo-arco span{
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform-origin: center 140px;
+  color: var(--azul-pastel);
+  font-weight: 700;
+  font-size: clamp(17px, 4.4vw, 26px);
+  text-shadow: 0 0 10px rgba(255,255,255,.72);
+  white-space: pre;
+}
+
+/* Fade de escena */
+.fade-out{
+  animation: fadeOut 900ms ease forwards;
+}
+
+@keyframes fadeOut{
+  0%{
+    filter: blur(0);
+    opacity: 1;
+  }
+  100%{
+    filter: blur(12px);
+    opacity: 0;
+  }
+}
+
+
+/* ESCENA 1 */
+#escena1{
+  position: relative;
+  overflow: hidden;
+  background: #f6d7df;
+}
+
+/* Video de fondo */
+.video-fondo{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Capa suave para mejorar contraste */
+.overlay-video{
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.06);
+  z-index: 1;
+}
+
+/* Sam: aparece quieto abajo a la izquierda */
+.sam{
+  position: absolute;
+  left: 16px;
+  bottom: 0;
+  width: min(32vw, 120px);
+  height: auto;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Movimiento de Sam cuando se presiona el botón */
+.sam-mueve{
+  animation: samIrDerecha 1200ms linear forwards;
+}
+
+@keyframes samIrDerecha{
+  from{
+    left: 16px;
+  }
+  to{
+    left: calc(100vw - min(32vw, 120px) - 16px);
+  }
+}
+
+/* Botón */
+
+.boton{
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  z-index: 3;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255,255,255,.72);
+  color: #333;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0,0,0,.16);
+}
+
+.boton:disabled{
+  opacity: .65;
+  cursor: default;
+}
+
+/* ESCENA 2 */
+#escena2{
+  position: relative;
+  overflow: hidden;
+  background: url("img/fondo2.jpg") center/cover no-repeat;
+}
+
+#escena2::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.12);
+}
+
+.etiqueta{
+  position: relative;
+  z-index: 1;
+  padding: 12px 18px;
+  border-radius: 16px;
+  background: rgba(255,255,255,.28);
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0,0,0,.35);
+  backdrop-filter: blur(4px);
+}
+
+@media (max-width: 420px){
+  .titulo-arco{
+    top: 12%;
+    height: 160px;
+  }
+
+  .titulo-arco span{
+    transform-origin: center 122px;
+  }
+
+  .boton{
+    font-size: 15px;
+    padding: 11px 18px;
+  }
+
+  .sam{
+    width: min(34vw, 120px);
+  }
+
+  @keyframes samIrDerecha{
+    from{
+      left: 16px;
+    }
+    to{
+      left: calc(100vw - min(34vw, 120px) - 16px);
+    }
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ESCENA 0 -->
+<div class="escena activa" id="escena0" onclick="iniciarHistoria()">
+  <div class="titulo-arco" id="tituloArco"></div>
+</div>
+
+
+<!-- ESCENA 1 -->
+<div class="escena" id="escena1">
+  <video class="video-fondo" id="videoFondo" autoplay muted loop playsinline preload="auto">
+    <source src="video/video.mp4" type="video/mp4">
+  </video>
+  <div class="overlay-video"></div>
+
+  <img src="gif/sam.gif" class="sam" id="sam" alt="Sam">
+
+  <button class="boton" id="btnSiguiente" onclick="transicionEscena1()">Siguiente ➜</button>
+</div>
+
+<!-- ESCENA 2 -->
+
+<div class="escena" id="escena2">
+  <div class="etiqueta">Escena 2</div>
+</div>
+
+<script>
+const texto = "El pollito que no puedo olvidar";
+const contenedor = document.getElementById("tituloArco");
+
+(function crearArco() {
+  const chars = Array.from(texto);
+  const total = chars.length;
+  const centro = (total - 1) / 2;
+
+  // Un arco más ancho y suave
+  const radioX = Math.min(window.innerWidth * 0.42, 240);
+  const radioY = 72;
+  const anguloInicio = -62;
+  const anguloFin = 62;
+
+  chars.forEach((letra, i) => {
+    const span = document.createElement("span");
+    span.textContent = letra === " " ? "\u00A0" : letra;
+
+    const t = total === 1 ? 0.5 : i / (total - 1);
+    const angulo = anguloInicio + (anguloFin - anguloInicio) * t;
+    const rad = angulo * Math.PI / 180;
+
+    const x = radioX * Math.sin(rad);
+    const y = radioY * (1 - Math.cos(rad));
+
+    span.style.left = `calc(50% + ${x}px)`;
+    span.style.top = `${y}px`;
+    span.style.transform = `translateX(-50%) rotate(${angulo}deg)`;
+
+    contenedor.appendChild(span);
+  });
+})();
+
+
+let transicionEnCurso = false;
+
+function iniciarHistoria() {
+  const escena0 = document.getElementById("escena0");
+  const titulo = document.getElementById("tituloArco");
+
+  // Evita múltiples toques
+  if (escena0.classList.contains("fade-out")) return;
+
+  titulo.classList.add("oculto");
+  escena0.classList.add("fade-out");
+
+  setTimeout(() => {
+    escena0.classList.remove("activa", "fade-out");
+    document.getElementById("escena1").classList.add("activa");
+  }, 900);
+}
+
+function transicionEscena1() {
+  if (transicionEnCurso) return;
+  transicionEnCurso = true;
+
+  const escena1 = document.getElementById("escena1");
+  const sam = document.getElementById("sam");
+  const btn = document.getElementById("btnSiguiente");
+  const video = document.getElementById("videoFondo");
+
+  btn.disabled = true;
+
+  // Detener el video
+  if (video) {
+    video.pause();
+  }
+
+  // Mover Sam hacia la derecha
+  sam.classList.add("sam-mueve");
+
+  // Difuminar la escena
+  escena1.classList.add("fade-out");
+
+  // Cambiar a escena 2 cuando termine la animación
+  setTimeout(() => {
+    escena1.classList.remove("activa", "fade-out");
+    document.getElementById("escena2").classList.add("activa");
+  }, 1100);
+}
+</script>
+
+
+</body>
+</html>

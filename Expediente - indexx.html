@@ -1,0 +1,16 @@
+<div id="contenedor-principal">
+  <h1>Bienvenido al tema</h1>
+  <button id="btnCargar">Ver siguiente parte</button>
+</div>
+
+<div id="destino"></div> <script>
+document.getElementById('btnCargar').addEventListener('click', function() {
+  fetch('Inde3.html')
+    .then(response => response.text())
+    .then(html => {
+      document.getElementById('destino').innerHTML = html;
+      document.getElementById('contenedor-principal').style.display = 'none';
+    })
+    .catch(err => console.warn('Error al cargar el archivo:', err));
+});
+</script>
